@@ -1,26 +1,308 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --emerald-royal: #0A2E22;
+  --emerald-deep: #061D15;
+  --gold-antique: #D4AF37;
+  --gold-light: #F3E5AB;
+  --ivory-marble: #F9F6F0;
+  --charcoal-warm: #1E1E1E;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-emerald-royal: #0A2E22;
+  --color-emerald-deep: #061D15;
+  --color-gold-antique: #D4AF37;
+  --color-gold-light: #F3E5AB;
+  --color-ivory-marble: #F9F6F0;
+  --color-charcoal-warm: #1E1E1E;
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-amiri), Georgia, serif;
+  --font-urdu: var(--font-nastaliq), var(--font-amiri), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom luxury keyframes */
+@keyframes medallionPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 28px rgba(212, 175, 55, 0.45),
+      0 0 64px rgba(212, 175, 55, 0.22),
+      inset 0 0 18px rgba(243, 229, 171, 0.35);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow:
+      0 0 42px rgba(212, 175, 55, 0.7),
+      0 0 90px rgba(212, 175, 55, 0.35),
+      inset 0 0 24px rgba(243, 229, 171, 0.55);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes haloSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes goldenBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  35% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes seamGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes chandelierSway {
+  0%, 100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) translateY(0px);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.08) scaleX(0.94) translateY(-1px);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.94) scaleX(1.04) translateY(0.5px);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scaleY(1.05) scaleX(0.97) translateY(-0.5px);
+    opacity: 0.98;
+  }
+}
+
+@keyframes candleAura {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--p-opacity, 0.75);
+  }
+  80% {
+    opacity: var(--p-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--p-drift, 18px), -110px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes sheeshTwinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes heroRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-medallion-pulse {
+  animation: medallionPulse 3.2s ease-in-out infinite;
+}
+
+.animate-halo-spin {
+  animation: haloSpin 48s linear infinite;
+}
+
+.animate-halo-spin-reverse {
+  animation: haloSpin 64s linear infinite reverse;
+}
+
+.animate-golden-burst {
+  animation: goldenBurst 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-seam-glow {
+  animation: seamGlow 3s ease-in-out infinite;
+}
+
+.animate-chandelier-sway {
+  transform-origin: top center;
+  animation: chandelierSway 7s ease-in-out infinite;
+}
+
+.animate-candle-flicker {
+  transform-origin: bottom center;
+  animation: candleFlicker 2.2s ease-in-out infinite;
+}
+
+.animate-candle-aura {
+  animation: candleAura 2.8s ease-in-out infinite;
+}
+
+.animate-float-particle {
+  animation: floatParticle var(--p-duration, 9s) ease-in-out var(--p-delay, 0s) infinite;
+}
+
+.animate-sheesh-twinkle {
+  animation: sheeshTwinkle var(--t-duration, 4s) ease-in-out var(--t-delay, 0s) infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollCueFloat 2.4s ease-in-out infinite;
+}
+
+.animate-hero-reveal {
+  animation: heroRevealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Luxury gold text shimmer */
+.text-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #B8860B 0%,
+    #F3E5AB 24%,
+    #D4AF37 50%,
+    #FFF4CE 72%,
+    #C59B27 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D Door Perspective Utilities */
+.door-stage {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+.door-leaf {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 1.65s cubic-bezier(0.25, 0.85, 0.25, 1);
+  will-change: transform;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+}
+
+.door-leaf-left.is-open {
+  transform: rotateY(-108deg);
+}
+
+.door-leaf-right.is-open {
+  transform: rotateY(108deg);
+}
+
+/* Textured Ivory Marble Background */
+.ivory-marble-surface {
+  background-color: #F9F6F0;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 55% at 85% 80%, rgba(10, 46, 34, 0.05) 0%, transparent 55%),
+    linear-gradient(122deg, transparent 0%, rgba(216, 204, 184, 0.24) 28%, transparent 31%, transparent 62%, rgba(212, 175, 55, 0.1) 64%, transparent 67%),
+    linear-gradient(28deg, transparent 15%, rgba(206, 194, 172, 0.2) 38%, transparent 40%, transparent 72%, rgba(196, 182, 158, 0.16) 75%, transparent 78%);
+}
+
+/* Cream Parchment Card Texture */
+.cream-parchment {
+  background-color: #FFFDF7;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(243, 229, 171, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 55%),
+    linear-gradient(180deg, #FFFDF8 0%, #FAF4E6 55%, #F6EEDB 100%);
+}
+
+/* 3D Envelope Flap */
+.envelope-stage {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.28, 0.85, 0.32, 1);
+}
+
+.envelope-flap.is-open {
+  transform: rotateX(176deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-medallion-pulse,
+  .animate-halo-spin,
+  .animate-halo-spin-reverse,
+  .animate-chandelier-sway,
+  .animate-candle-flicker,
+  .animate-candle-aura,
+  .animate-float-particle,
+  .animate-sheesh-twinkle,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
 }
