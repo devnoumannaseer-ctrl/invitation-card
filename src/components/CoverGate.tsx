@@ -94,7 +94,7 @@ export function CoverGate({ phase, isFadingOut, onOpen }: CoverGateProps) {
               بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
             </p>
             <p className="mt-0.5 font-serif italic text-xs sm:text-sm tracking-wider text-[#F9F6F0]/90">
-              Royal Nikah Invitation
+               
             </p>
           </div>
         </div>

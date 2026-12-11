@@ -91,7 +91,7 @@ export function HeroReveal({ isRevealed, onScrollDown }: HeroRevealProps) {
               }`}
               style={{ animationDelay: "150ms" }}
             >
-              TOGETHER WITH THEIR FAMILIES
+
             </p>
 
             {/* Couple Names in Large Gold Script */}
@@ -137,7 +137,7 @@ export function HeroReveal({ isRevealed, onScrollDown }: HeroRevealProps) {
               }`}
               style={{ animationDelay: "820ms" }}
             >
-              A Royal Union of Hearts
+            
             </p>
           </div>
         </SheeshMahalArch>
