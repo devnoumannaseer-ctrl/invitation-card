@@ -7,7 +7,6 @@ import { CoverGate, GatePhase } from "./CoverGate";
 import { HeroReveal } from "./HeroReveal";
 import { InvitationLetter } from "./InvitationLetter";
 import { NikahCeremonySection } from "./NikahCeremonySection";
-import { RsvpSection } from "./RsvpSection";
 
 /**
  * Coordinates the royal Nikah invitation experience:
@@ -16,7 +15,6 @@ import { RsvpSection } from "./RsvpSection";
  * - Section 3: The Invitation Letter on textured ivory marble
  * - Section 5: Nikah Ceremony Details in an emerald & gold Mughal archway window
  * - Section 6: Written in the Stars astrolabe countdown timer
- * - Section 7: Interactive RSVP Card on ivory marble
  * - Section 8: Closing Sunnah Nikah Dua & night courtyard panorama
  */
 export function NikahExperience() {
@@ -104,9 +102,6 @@ export function NikahExperience() {
 
       {/* Section 6: Astrolabe Countdown Timer */}
       <CountdownSection />
-
-      {/* Section 7: RSVP Card */}
-      <RsvpSection />
 
       {/* Section 8: Closing Sunnah Nikah Dua & Night Courtyard */}
       <ClosingDuaSection onReplayGate={handleReplayGate} />
